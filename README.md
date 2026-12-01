@@ -2,7 +2,7 @@
 
 # Nota bene
 
-A personal project manager that runs on your own Windows computer: message boards, to-do lists, kanban boards, docs & files and a calendar. Your data stays on your machine.
+A personal project manager that runs on your own Windows computer: message boards, to-do lists, kanban boards, docs & files, a calendar and code snippets. Your data stays on your machine.
 
 ---
 
