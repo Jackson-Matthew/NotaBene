@@ -21,14 +21,14 @@
   --bg:#0c0c0e; --panel:#151518; --panel2:#1c1c20; --panel3:#26262b; --line:#2c2c32; --line2:#3b3b43;
   --text:#f2efe6; --muted:#9b978d; --heading:#f5c518; --gold:#f5c518; --gold-ink:#141000; --gold-soft:#f5c51822;
   --link:#ffd54a; --danger:#ff6b6b; --ok:#4cc38a; --event:#6aa8ff; --todo:#4cc38a; --card:#f5c518;
-  --card-bg:#1d1d22; --card-line:#2f2f36; --shadow:0 1px 2px #0007, 0 4px 14px #0003; --overlay:#000c; --doc-paper:#f1eee5;
+  --card-bg:#1d1d22; --card-line:#2f2f36; --shadow:0 1px 2px #0007, 0 4px 14px #0003; --overlay:#000c; --doc-paper:#f1eee5; --code-bg:#0e0e11; --code-text:#e8e4d8;
 }
 :root[data-theme=light]{
   color-scheme: light;
   --bg:#f4f2ea; --panel:#ffffff; --panel2:#f7f5ef; --panel3:#ede9dd; --line:#e4e0d3; --line2:#d2ccb9;
   --text:#1a1915; --muted:#6e695d; --heading:#9a7200; --gold:#f2c200; --gold-ink:#141000; --gold-soft:#f2c20026;
   --link:#8a6200; --danger:#d63c3c; --ok:#1f9d63; --event:#2f78e0; --todo:#1f9d63; --card:#c99700;
-  --card-bg:#ffffff; --card-line:#e6e1d4; --shadow:0 1px 2px #0000000f, 0 3px 10px #0000000d; --overlay:#1a191566; --doc-paper:#fffdf7;
+  --card-bg:#ffffff; --card-line:#e6e1d4; --shadow:0 1px 2px #0000000f, 0 3px 10px #0000000d; --overlay:#1a191566; --doc-paper:#fffdf7; --code-bg:#fbfaf5; --code-text:#22201a;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -268,6 +268,31 @@ textarea{resize:vertical;min-height:90px}
 .litem:hover .grip{opacity:1}
 .ltxt{flex:1;cursor:pointer;word-break:break-word}
 
+/* ---------- code snippets ---------- */
+.snip-wrap{max-width:1000px;margin:0 auto}
+.snip{border:1px solid var(--line);border-radius:14px;background:var(--panel2);margin-bottom:18px;overflow:hidden}
+.snip-head{display:flex;align-items:center;gap:10px;padding:12px 12px 10px 18px;flex-wrap:wrap}
+.snip-title{display:flex;align-items:center;gap:10px;flex:1;min-width:0;flex-wrap:wrap}
+.snip-title b{font-size:16px;word-break:break-word}
+.lang{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--gold-soft);color:var(--heading);white-space:nowrap}
+.snip-tools{display:flex;align-items:center;gap:4px}
+.snip-notes{padding:0 18px 10px;color:var(--muted);font-size:14px;word-break:break-word}
+.btn.copied,.btn.copied:hover{background:var(--ok);border-color:var(--ok);color:#fff;box-shadow:none}
+.code,.code-input,.mini-snip pre{font-family:"Cascadia Code","Cascadia Mono",Consolas,"Courier New",monospace;tab-size:4;-moz-tab-size:4;font-variant-ligatures:none}
+.code{display:flex;overflow:auto;max-height:480px;background:var(--code-bg);color:var(--code-text);border-top:1px solid var(--line);font-size:13.5px;line-height:1.6}
+.code pre{margin:0;font:inherit}
+.code .ln{position:sticky;left:0;z-index:1;padding:14px 12px 14px 14px;min-width:46px;text-align:right;color:var(--muted);user-select:none;background:var(--code-bg);border-right:1px solid var(--line)}
+.code .src{padding:14px 18px;white-space:pre;flex:1}
+.code code{font:inherit}
+textarea.code-input{font-size:13.5px;line-height:1.6;white-space:pre;overflow:auto;overflow-wrap:normal;min-height:340px;resize:vertical;background:var(--code-bg);color:var(--code-text)}
+.modal.xwide{max-width:980px}
+.snip-search{position:relative;display:flex;align-items:center;color:var(--muted)}
+.snip-search .ic{position:absolute;left:11px;pointer-events:none}
+.snip-search input{padding-left:34px;width:240px}
+.mini-snip{margin-bottom:14px}
+.mini-snip-head{display:flex;gap:8px;align-items:center;margin-bottom:5px;font-size:14px}
+.mini-snip pre{margin:0;background:var(--code-bg);color:var(--code-text);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:11.5px;line-height:1.5;overflow:hidden;white-space:pre}
+
 /* ---------- card table (table-style board) ---------- */
 .board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(270px,1fr);border:1px solid var(--line);border-radius:14px;overflow-x:auto;background:var(--panel2);min-height:62vh}
 .col{display:flex;flex-direction:column;border-right:1px solid var(--line);min-width:0;transition:background .12s}
@@ -432,6 +457,9 @@ const ICONS = {
   cards: '<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/>',
   vault: '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
   schedule: '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+  snippets: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+  copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  search: '<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
   bell: '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
   sun: '<circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2M12 20.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M1.5 12h2M20.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/>',
   moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
@@ -565,12 +593,13 @@ const TOOL_DEFS = {
   cards:    { label: 'Card Table',    desc: 'A kanban-style board. Drag cards between columns as work moves along.', empty: '' },
   vault:    { label: 'Docs & Files',  desc: 'Write docs and store files and images.', empty: 'No docs or files yet.' },
   schedule: { label: 'Schedule',      desc: 'A calendar of events, plus every due date in the project.', empty: 'Nothing coming up.' },
+  snippets: { label: 'Code Snippets', desc: 'Paste and keep bits of code, formatting intact. Copy them back with one click.', empty: 'No snippets yet.' },
 };
 let state;
 function newTool(type, name){
   const t = { id: uid(), type, name: name || TOOL_DEFS[type].label, created: iso() };
   if (type === 'messages') t.messages = [];
-  if (type === 'todos' || type === 'list' || type === 'vault') t.items = [];
+  if (type === 'todos' || type === 'list' || type === 'vault' || type === 'snippets') t.items = [];
   if (type === 'cards') t.columns = [['To do', false], ['In progress', false], ['Done', true]].map(([n, done]) => ({ id: uid(), name: n, done, cards: [] }));
   if (type === 'schedule') t.events = [];
   return t;
@@ -739,7 +768,7 @@ function route(){
   else if (tool) {
     cur = { p, tool, sub: parts[4] || '' };
     const v = { messages: cur.sub ? viewMessage : viewMessages, todos: viewTodos, list: viewList, cards: viewCards,
-                vault: cur.sub ? viewDoc : viewVault, schedule: viewCalendar }[tool.type];
+                vault: cur.sub ? viewDoc : viewVault, schedule: viewCalendar, snippets: viewSnippets }[tool.type];
     html = v(p, tool, cur.sub);
   } else if (p) { cur = { p }; html = viewProject(p); }
   else { cur = {}; html = viewHome(); }
@@ -828,6 +857,8 @@ const TILE = {
   cards: (p, t) => `<div class="mini-board">${t.columns.slice(0, 6).map(c => `<div class="mini-col"><div class="mini-col-name">${esc(c.name)} · ${c.cards.length}</div>${c.cards.slice(0, 10).map(k => `<div class="mini-card">${esc(k.title)}</div>`).join('')}</div>`).join('')}</div>`,
   vault: (p, t) => { const v = t.items.slice().sort((a, b) => b.updated.localeCompare(a.updated)).slice(0, 9).map(v => `<div class="mini-thumb">${thumbInner(v, true)}</div>`).join(''); return v && `<div class="mini-vault">${v}</div>`; },
   schedule: (p, t) => { const d = today(); return calItems(p, t).filter(x => x.end >= d && !x.done).slice(0, 10).map(x => `<div class="up"><span class="up-date">${x.date === d ? 'Today' : fmtDay(x.date)}</span><span><span class="dot k-${x.kind}"></span>${rich(x.title)}</span></div>`).join(''); },
+  snippets: (p, t) => t.items.slice(0, 3).map(s => `<div class="mini-snip"><div class="mini-snip-head"><b>${esc(s.title)}</b>${s.lang ? `<span class="lang">${esc(s.lang)}</span>` : ''}</div>
+    <pre>${esc(s.code.split('\n').slice(0, 6).join('\n'))}</pre></div>`).join(''),
 };
 function viewProject(p){
   const last = p.activity[0];
@@ -892,6 +923,30 @@ function viewList(p, t){
     <div class="todo-wrap"><ul class="lst" data-sort-group="list">${rows}</ul>
       ${addRow('data-enter="addListItem"', 'Add an item…', 'Add item')}
       ${t.items.length > 1 ? '<p class="hint">Drag to reorder · click an item to edit it or add a note · links open in your browser</p>' : ''}</div>`, toolBar());
+}
+
+/* code snippets: code is stored exactly as typed/pasted and shown in a <pre>, so nothing gets reformatted */
+const LANGS = ['Plain text', 'JavaScript', 'TypeScript', 'Python', 'C#', 'Java', 'C / C++', 'HTML', 'CSS', 'SQL', 'JSON', 'Bash', 'PowerShell', 'PHP', 'Go', 'Rust', 'Kotlin', 'Swift', 'YAML', 'Other'];
+const lineCount = code => code.split('\n').length;
+const codeBlock = code => `<div class="code"><pre class="ln" aria-hidden="true">${Array.from({ length: lineCount(code) }, (_, i) => i + 1).join('\n')}</pre><pre class="src"><code>${esc(code)}</code></pre></div>`;
+function viewSnippets(p, t){
+  const items = t.items.map(s => `
+    <article class="snip" data-id="${s.id}">
+      <div class="snip-head">
+        <div class="snip-title"><b>${rich(s.title)}</b>${s.lang && s.lang !== 'Plain text' ? `<span class="lang">${esc(s.lang)}</span>` : ''}<span class="muted small">${lineCount(s.code)} line${lineCount(s.code) === 1 ? '' : 's'} · ${shortDate(s.updated)}</span></div>
+        <div class="snip-tools"><button class="btn sm primary" data-act="copySnippet" data-id="${s.id}">${ic('copy', 14)}Copy</button>
+          <button class="icon-btn" data-act="editSnippet" data-id="${s.id}" title="Edit">${ic('edit')}</button><button class="icon-btn del" data-act="deleteSnippet" data-id="${s.id}" title="Delete">${ic('trash')}</button></div>
+      </div>
+      ${s.notes ? `<div class="snip-notes">${rich(s.notes)}</div>` : ''}
+      ${codeBlock(s.code)}
+    </article>`).join('');
+  return sheet(p, `${toolTitle(t)}
+    <div class="snip-wrap">
+      <div class="center-actions"><button class="btn primary" data-act="newSnippet">${ic('plus')}New snippet</button>
+        ${t.items.length > 2 ? `<label class="snip-search">${ic('search', 15)}<input type="text" data-inp="filterSnips" placeholder="Search snippets…" aria-label="Search snippets"></label>` : ''}</div>
+      ${items || '<p class="muted" style="text-align:center">No snippets yet. Click <b>New snippet</b> and paste in some code.</p>'}
+      <p class="hint" id="noSnips" hidden>No snippets match your search.</p>
+    </div>`, toolBar());
 }
 
 /* card table: a table of columns; cards drag between them */
@@ -1050,6 +1105,27 @@ function listItemModal(p, t, id){
     extra: [{ label: 'Delete', cls: 'danger', onClick: () => { t.items = t.items.filter(x => x !== item); commit(p); } }],
     onSubmit: d => { if (!d.text.trim()) return false; Object.assign(item, { text: d.text.trim(), note: d.note.trim() }); commit(p); } });
 }
+function snippetModal(p, t, s){
+  const form = modal({ title: s ? 'Edit snippet' : 'New snippet', wide: true, submit: s ? 'Save' : 'Add snippet',
+    body: `<div class="row2">${fld('Title', `<input type="text" name="title" required value="${esc(s ? s.title : '')}" placeholder="e.g. Fetch with retry">`)}
+        ${fld('Language', `<select class="inp" name="lang">${LANGS.map(l => `<option ${l === (s ? s.lang : 'Plain text') ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`)}</div>` +
+      fld('Code <span class="muted">(paste it in; spacing and indentation are kept exactly. Tab inserts a tab)</span>',
+        `<textarea name="code" class="code-input" data-code spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" wrap="off" placeholder="Paste your code here…"></textarea>`) +
+      fld('Notes <span class="muted">(optional)</span>', `<input type="text" name="notes" value="${esc(s ? s.notes || '' : '')}" placeholder="What it does, where it's used, a link…">`),
+    onSubmit: d => {
+      const code = form.elements.code.value;           // read the raw value: no trimming or reformatting
+      if (!d.title.trim()) return false;
+      if (!code.trim()) { toast('Paste some code first'); form.elements.code.focus(); return false; }
+      if (s) { Object.assign(s, { title: d.title.trim(), lang: d.lang, code, notes: d.notes.trim(), updated: iso() }); commit(p); }
+      else { t.items.unshift({ id: uid(), title: d.title.trim(), lang: d.lang, code, notes: d.notes.trim(), created: iso(), updated: iso() }); commit(p, `added the snippet “${d.title.trim()}”`); }
+    } });
+  form.classList.add('xwide');
+  form.elements.code.value = s ? s.code : '';          // set via .value so a leading blank line isn't dropped
+}
+async function copyText(text){
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch { const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); return ok; }
+}
 function cardModal(p, id){
   const { tool, col, card } = findCard(p, id); if (!card) return;
   const labels = ['', 'red', 'orange', 'yellow', 'green', 'blue', 'purple'];
@@ -1146,6 +1222,15 @@ const A = {
   deleteTodo: el => { const t = T(), item = t.items.find(x => x.id === el.dataset.id); t.items = t.items.filter(x => x !== item); commit(cur.p, `deleted the to-do “${item.text}”`); },
   addListItem: el => { const text = el.value.trim(); if (!text) return; T().items.push({ id: uid(), text, note: '', created: iso() }); focusSel = '[data-enter="addListItem"]'; commit(cur.p); },
   editListItem: el => listItemModal(cur.p, T(), el.dataset.id),
+  newSnippet: () => snippetModal(cur.p, T()),
+  editSnippet: el => snippetModal(cur.p, T(), T().items.find(x => x.id === el.dataset.id)),
+  deleteSnippet: el => { const t = T(), s = t.items.find(x => x.id === el.dataset.id); if (!confirm(`Delete the snippet “${s.title}”?`)) return; t.items = t.items.filter(x => x !== s); commit(cur.p, `deleted the snippet “${s.title}”`); },
+  copySnippet: async el => {
+    const s = T().items.find(x => x.id === el.dataset.id);
+    if (!(await copyText(s.code))) return toast('Could not copy. Select the code and press Ctrl+C instead.');
+    el.innerHTML = `${ic('check', 14)}Copied`; el.classList.add('copied');
+    clearTimeout(el._t); el._t = setTimeout(() => { el.innerHTML = `${ic('copy', 14)}Copy`; el.classList.remove('copied'); }, 1600);
+  },
   deleteListItem: el => { const t = T(); t.items = t.items.filter(x => x.id !== el.dataset.id); commit(cur.p); },
   newCol: () => nameModal('New column', '', n => { T().columns.push({ id: uid(), name: n, done: false, cards: [] }); commit(cur.p, `added the column “${n}”`); }),
   renameCol: el => { const c = T().columns.find(x => x.id === el.dataset.id); nameModal('Rename column', c.name, n => { c.name = n; commit(cur.p); }); },
@@ -1208,6 +1293,15 @@ const C = {
   },
 };
 const I = {
+  filterSnips: el => {
+    const q = el.value.trim().toLowerCase(); let shown = 0;
+    for (const a of document.querySelectorAll('.snip')) {
+      const s = T().items.find(x => x.id === a.dataset.id);
+      const hit = !q || [s.title, s.lang, s.notes, s.code].some(v => (v || '').toLowerCase().includes(q));
+      a.hidden = !hit; if (hit) shown++;
+    }
+    $('#noSnips').hidden = shown > 0;
+  },
   docTitle: el => { const d = T().items.find(x => x.id === cur.sub); d.name = el.value || 'Untitled doc'; d.updated = iso(); save(); },
   docBody: el => { const d = T().items.find(x => x.id === cur.sub); d.body = el.value; d.updated = iso(); save(); const s = $('#docSaved'); if (s) s.textContent = 'Saved'; },
 };
@@ -1226,6 +1320,18 @@ document.addEventListener('keydown', e => {
   const el = e.target.closest('[data-enter]'); if (el && e.key === 'Enter' && !e.isComposing) { e.preventDefault(); A[el.dataset.enter](el); return; }
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-act="go"]')) { e.preventDefault(); A.go(e.target); }
 });
+
+/* code boxes behave like a simple code editor: Tab indents, Enter keeps the current indentation.
+   insertText keeps Ctrl+Z working. Pasting is left completely alone. */
+document.addEventListener('keydown', e => {
+  const ta = e.target;
+  if (!(ta instanceof HTMLTextAreaElement) || !ta.hasAttribute('data-code') || e.isComposing) return;
+  if (e.key === 'Tab' && !e.shiftKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); document.execCommand('insertText', false, '\t'); }
+  else if (e.key === 'Enter' && !e.shiftKey && !e.ctrlKey && !e.altKey) {
+    const before = ta.value.slice(0, ta.selectionStart), indent = before.slice(before.lastIndexOf('\n') + 1).match(/^[ \t]*/)[0];
+    if (indent) { e.preventDefault(); document.execCommand('insertText', false, '\n' + indent); }
+  }
+}, true);
 
 /* ---------- drag & drop ----------
    1) sortable tiles / list items ([data-sort] inside [data-sort-group])

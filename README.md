@@ -87,6 +87,7 @@ From now on, **that Desktop shortcut is all you need** to open Nota bene.
 | Card Table | A kanban-style board. Drag cards between columns; cards have tags, due dates, colours and notes |
 | Docs & Files | Write docs and store files and images |
 | Schedule | A calendar of events, plus every to-do and card due date in the project |
+| Code Snippets | Paste in code and keep it exactly as it was (indentation, tabs and blank lines preserved), with line numbers, a language label, search, and a one-click **Copy** button |
 
 - **Links:** any web address you type (`https://…` or `www.…`) becomes clickable.
 
