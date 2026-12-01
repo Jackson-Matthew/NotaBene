@@ -108,7 +108,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method !== 'GET' && req.headers['x-trailhead'] !== '1') return send(res, 403, { error: 'forbidden' });
 
     if (req.method === 'GET' && (u.pathname === '/' || u.pathname === '/index.html')) return send(res, 200, await fsp.readFile(path.join(ROOT, 'index.html')), MIME['.html']);
-    if (req.method === 'GET' && u.pathname === '/favicon.ico' && fs.existsSync(path.join(ROOT, 'notabene.ico'))) return send(res, 200, await fsp.readFile(path.join(ROOT, 'notabene.ico')), MIME['.ico']);
+    if (req.method === 'GET' && u.pathname === '/favicon.ico' && fs.existsSync(path.join(ROOT, 'nota-bene.ico'))) return send(res, 200, await fsp.readFile(path.join(ROOT, 'nota-bene.ico')), MIME['.ico']);
     if (req.method === 'GET' && u.pathname === '/logo.png' && fs.existsSync(path.join(ROOT, 'logo.png'))) return send(res, 200, await fsp.readFile(path.join(ROOT, 'logo.png')), MIME['.png']);
     if (req.method === 'GET' && /^\/fonts\/[\w-]+\.woff2$/.test(u.pathname) && fs.existsSync(path.join(ROOT, u.pathname))) {
       res.writeHead(200, { 'Content-Type': 'font/woff2', 'Cache-Control': 'max-age=604800' }); return res.end(await fsp.readFile(path.join(ROOT, u.pathname)));
