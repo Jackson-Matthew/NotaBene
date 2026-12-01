@@ -1,0 +1,5 @@
+# personal data: projects, uploaded files, backups, logs
+data/
+*.log
+# local tooling
+.claude/
